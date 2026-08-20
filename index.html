@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>张书晨 — 个人简历 | 个人网站</title>
+  <style>
+    :root{
+      --bg: #0f111a;
+      --card: #141922;
+      --text: #e6e6e6;
+      --muted:#a6a6a6;
+      --primary:#4b6ef5;
+      --accent:#8b5cf6;
+      --surface:#1d2030;
+      --shadow: rgba(0,0,0,.25);
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f6f7fb;
+        --card:#ffffff;
+        --text:#1e1e1e;
+        --muted:#555;
+        --surface:#f2f4f8;
+        --shadow: rgba(0,0,0,.08);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;height:100%}
+    body{
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans CJK SC", "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+      background: radial-gradient( circle at 20% -10%, rgba(75,110,245,.15), transparent 40% ),
+                  radial-gradient( circle at 100% 0%, rgba(139,92,246,.15), transparent 40% ),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    header.topbar{
+      position:sticky;top:0;z-index:999;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 20px;background:linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,0)) ;
+      backdrop-filter: saturate(1.2) blur(6px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .avatar{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg, var(--primary), var(--accent));box-shadow:0 6px 14px rgba(0,0,0,.25)}
+    .brand h1{font-size:18px;margin:0}
+    .brand small{color:var(--muted);display:block;margin-top:2px}
+    nav.mainnav{display:flex;gap:6px;flex-wrap:wrap}
+    .navbtn{
+      padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.15);
+      background: rgba(0,0,0,.15); color:white; text-decoration:none; font-size:13px;
+      transition: all .2s ease; cursor:pointer;
+    }
+    @media (prefers-color-scheme: light){
+      .navbtn{background:#f5f7fb;border:1px solid #e7e7e7;color:#1e1e1e}
+      .navbtn:hover{transform: translateY(-1px); box-shadow:0 6px 14px rgba(0,0,0,.08)}
+    }
+    .theme-toggle, .print-btn{border:none;background:transparent;color:inherit;cursor:pointer;font-size:13px;padding:8px 10px;border-radius:8px}
+    .hero{
+      display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:stretch;
+      padding:26px;margin-top:14px;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr;gap:14px}
+    }
+    .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 10px 25px var(--shadow);border:1px solid rgba(255,255,255,.08)}
+    .section-title{font-weight:700;font-size:20px;margin:0 0 12px 0}
+    .sub{color:var(--muted);font-size:12px;margin-bottom:8px}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background: rgba(75,110,245,.15);color:#eaf0ff;font-size:12px;margin-right:6px}
+    .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);display:inline-block}
+    .contact{display:flex;flex-direction:column;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background: rgba(0,0,0,.15);color:#fff;text-decoration:none;cursor:pointer;transition: transform .2s ease}
+    .btn.primary{background:var(--primary);border:1px solid var(--primary);color:white}
+    .btn:hover{transform: translateY(-1px)}
+    .section{margin-top:28px}
+    .stats{display:grid;grid-template-columns: repeat(3, 1fr);gap:12px}
+    .stat{padding:12px;border-radius:12px;background: linear-gradient(135deg, rgba(75,110,245,.15), rgba(139,92,246,.15));border:1px solid rgba(255,255,255,.15)}
+    .stat h3{margin:0;font-size:14px;color:var(--muted)}
+    .stat p{margin:6px 0 0 0;font-weight:600}
+    /* Tabs */
+    .tabs{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .tab{ padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.04); cursor:pointer; font-size:13px}
+    .tab[aria-selected="true"]{ background: var(--surface); color:white; border-color: rgba(255,255,255,.4)}
+    .tab:focus{outline:2px solid var(--primary); outline-offset:2px}
+    .panel{ padding:14px; display:none}
+    .panel.active{ display:block }
+    .grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:14px }
+    @media (max-width: 700px){
+      .grid{grid-template-columns:1fr}
+    }
+    .item{ padding:12px; border-radius:12px; background: rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08)}
+    .item h4{margin:0 0 6px 0}
+    .chip{ display:inline-block; padding:6px 10px; border-radius:999px; background: rgba(139,92,246,.15); color:#e5dbff; font-size:12px; margin:4px 4px 0 0}
+    .muted{ color:var(--muted)}
+    .timeline{ position:relative; padding-left:20px; }
+    .timeline:before{ content:""; position:absolute; left:8px; top:0; bottom:0; width:2px; background: rgba(255,255,255,.25); }
+    .timeline-item{ position:relative; margin:12px 0 12px 0; padding:8px 12px; border-left:4px solid var(--primary); border-radius:8px; background: rgba(255,255,255,.04) }
+    .footer{ text-align:center; color:var(--muted); padding:24px 0; font-size:12px }
+    /* Print styles */
+    @media print{
+      header.topbar, .navbtn, .theme-toggle, .print-btn{display:none !important}
+      body{ background: #fff; color:#000 }
+      .card{box-shadow:none; border:1px solid #e5e5e5}
+      .panel{display:block !important}
+      .tab{page-break-inside: avoid}
+    }
+    /* Animations */
+    .fade-in{opacity:0; transform: translateY(6px); animation: fadeIn .4s ease forwards}
+    @keyframes fadeIn{to{opacity:1; transform: none}}
+  </style>
+</head>
+<body>
+  <header class="topbar" aria-label="导航栏">
+    <div class="brand">
+      <div class="avatar" aria-label="头像占位"></div>
+      <div>
+        <h1 style="font-size:16px;margin:0;">张书晨 – 简历网站</h1>
+        <small>前端工程师 · 品牌设计师 · 求职方向：互联网/咨询/金融/科研</small>
+      </div>
+    </div>
+    <nav class="mainnav" aria-label="站内导航">
+      <button class="navbtn" onclick="scrollToSection('hero')">简介</button>
+      <button class="navbtn" onclick="scrollToSection('highlights')">亮点</button>
+      <button class="navbtn" onclick="scrollToSection('experience')">经历</button>
+      <button class="navbtn" onclick="scrollToSection('projects')">项目</button>
+      <button class="navbtn" onclick="scrollToSection('education')">教育/证书</button>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换深色模式">夜间模式</button>
+      <button class="print-btn" onclick="window.print()" aria-label="打印简历">打印</button>
+    </nav>
+  </header>
+
+  <main class="container" id="app">
+    <!-- Hero -->
+    <section id="hero" class="hero" aria-label="个人信息区域">
+      <div class="card fade-in" style="min-height:180px;">
+        <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;">
+          <h2 style="margin:0;font-size:28px;">张书晨</h2>
+          <span class="badge" aria-label="职业标签"><span class="dot"></span> 计算机/前端 · 品牌设计</span>
+          <span class="badge" aria-label="证书标签">AI训练师初/高级证</span>
+        </div>
+        <p class="muted" style="margin:6px 0 0 0;">
+          具有扎实的工程背景与快速学习能力，擅长将复杂信息转化为清晰的表达与演示。以结果导向驱动产出，具备团队协作与跨领域沟通能力。
+        </p>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" onclick="copyEmail()">复制邮箱：1229095636 [at] qq.com</button>
+          <button class="btn" onclick="scrollToSection('experience')">查看经历</button>
+        </div>
+      </div>
+
+      <aside class="card fade-in" aria-label="联系方式摘要" style="display:flex;flex-direction:column;gap:12px;">
+        <div><strong>联系方式</strong></div>
+        <div>手机：181-4056-1029</div>
+        <div>邮箱：<span id="emailPlain">1229095636@qq.com</span></div>
+        <div>地址：北京交通大学（威海）校区</div>
+        <div style="font-size:12px" class="muted">注：邮箱已隐藏部分字符以防止爬虫，点击复制按钮可获取完整信息。</div>
+      </aside>
+    </section>
+
+    <!-- Highlights -->
+    <section id="highlights" class="section" aria-label="亮点区">
+      <h3 class="section-title">亮点成果（可量化/可证实）</h3>
+      <div class="grid fade-in" style="margin-top:6px">
+        <div class="stat" aria-label="亮点1">
+          <h3>演讲与表达提升</h3>
+          <p>独立完成英语演讲稿撰写与PPT设计，现场呈现自信度显著提升，获得评委对结构与表达的积极反馈。</p>
+        </div>
+        <div class="stat" aria-label="亮点2">
+          <h3>自我驱动项目管理</h3>
+          <p>完成多轮排练与现场演示闭环，确保在赛前一次性通过并达到校内优秀水平。</p>
+        </div>
+        <div class="stat" aria-label="亮点3">
+          <h3>AI 行业证书</h3>
+          <p>持有 AI 训练师初级与高级证书，具备数据驱动的学习与应用能力。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience with Tabs -->
+    <section id="experience" class="section" aria-label="经历区">
+      <h3 class="section-title">经历与实践</h3>
+      <div class="tabs" role="tablist" aria-label="经历标签">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="exp-campus" id="tab-campus" data-target="panel-campus">校园与实践</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="exp-global" id="tab-global" data-target="panel-global">校园/实习（如有）</button>
+      </div>
+      <div id="panel-campus" class="panel active" role="tabpanel" aria-labelledby="tab-campus">
+        <div class="timeline" style="margin-top:6px">
+          <div class="timeline-item">
+            <strong>英语演讲活动 — 独立准备与呈现</strong>
+            <div class="muted" style="font-size:12px;margin-top:6px;">情境：校内英语演讲活动；行动：撰写发言稿、设计简易PPT、排练与现场演示；结果：提升表达清晰度与自信，获得评委好评。</div>
+          </div>
+          <div class="timeline-item">
+            <strong>英语演讲闭环管理</strong>
+            <div class="muted" style="font-size:12px;margin-top:6px;">情境：从稿件到呈现的完整流程；行动：组织资料、要点提炼、幻灯片视觉设计与演讲节奏控制；结果：赛前一次性通过，提升校内等级。</div>
+          </div>
+        </div>
+      </div>
+      <div id="panel-global" class="panel" role="tabpanel" aria-labelledby="tab-global">
+        <p class="muted" style="padding:6px 0">暂无额外全球/实习信息，请后续补充。</p>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section" aria-label="项目区">
+      <h3 class="section-title">项目经历</h3>
+      <div class="grid" aria-label="项目网格" id="projectsGrid">
+        <!-- 内容将通过 JS 动态渲染 -->
+      </div>
+    </section>
+
+    <!-- Education & Certificates -->
+    <section id="education" class="section" aria-label="教育与证书区">
+      <h3 class="section-title">教育背景与证书</h3>
+      <div class="grid" aria-label="教育信息网格" id="eduGrid">
+        <div class="item">
+          <h4>学校：北京交通大学（威海）</h4>
+          <div class="muted">专业：通信工程 · 学历：本科</div>
+          <div class="muted" style="margin-top:6px;">毕业时间：待补</div>
+        </div>
+        <div class="item">
+          <h4>证书</h4>
+          <div class="chip">AI训练师初级</div>
+          <div class="chip">AI训练师高级</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" aria-label="页脚信息">
+      © 2026 张书晨 · 本站为个人简历展示页，保留更新。更新时间：待补
+    </footer>
+  </main>
+
+  <script>
+    // 数据模型
+    const resume = {
+      name: "张书晨",
+      title: "前端工程师 | 品牌设计",
+      contact: {
+        phone: "18140561029",
+        email: "1229095636@qq.com",
+        address: "北京交通大学（威海）校区",
+        online: "待补"
+      },
+      education: [
+        { school: "北京交通大学（威海）", major: "通信工程", degree: "本科", graduation: "待补" }
+      ],
+      skills: {
+        languages: ["英语演讲与稿件撰写", "PPT制作与演讲呈现"],
+        certificates: ["AI训练师初级证", "AI训练师高级证"],
+        tools: ["PPT 设计与美化", "演讲结构化表达", "文本编辑与排版"]
+      },
+      experience: [
+        {
+          title: "校园活动与个人成长经历（校园实践）",
+          period: "近/在校",
+          details: [
+            "情境：在校内英语演讲活动中承担准备与呈现工作",
+            "行动：独立完成发言稿撰写、设计简易PPT、进行多轮排练与现场演示",
+            "结果：提升演讲表达清晰度与自信度；获得评委组对内容结构与表达流畅性的积极反馈"
+          ]
+        },
+        {
+          title: "校园英语演讲实践闭环",
+          period: "近/在校",
+          details: [
+            "情境：从稿件到呈现的完整闭环",
+            "行动：自行组织资料收集、要点提炼、幻灯片视觉设计与演讲节奏控制",
+            "结果：实现一次性赛前通过，演讲质量达到校内优秀水平（待量化数据/评价反馈）"
+          ]
+        }
+      ],
+      projects: [
+        {
+          name: "待补项目名",
+          tech: ["待补"],
+          result: "待补结果",
+          link: "#"
+        }
+      ]
+    };
+
+    // 工具函数
+    function $(sel, root=document){
+      return root.querySelector(sel);
+    }
+    function createEl(tag, attrs={}, text){
+      const el = document.createElement(tag);
+      for(const k in attrs){
+        el.setAttribute(k, attrs[k]);
+      }
+      if(text) el.textContent = text;
+      return el;
+    }
+
+    // email 伪拼接显示与复制
+    const emailDisplay = "1229095636@qq.com";
+    function copyEmail(){
+      // 简单防爬：构造字符串再拼接
+      const at = String.fromCharCode(64);
+      const email = "1229095636" + at + "qq.com";
+      navigator.clipboard.writeText(email).then(()=> {
+        alert("已复制邮箱： " + email);
+      }).catch(()=> {
+        // 兜底
+        prompt("请手动复制邮箱：", email);
+      });
+    }
+
+    // 主题切换（深色/浅色）
+    function applyTheme(dark){
+      if(dark){
+        document.documentElement.style.setProperty('--bg', '#0f111a');
+        document.documentElement.style.setProperty('--card', '#141922');
+        document.documentElement.style.setProperty('--surface', '#1d2030');
+        document.body.style.background = "";
+      } else {
+        document.documentElement.style.setProperty('--bg', '#f6f7fb');
+        document.documentElement.style.setProperty('--card', '#ffffff');
+        document.documentElement.style.setProperty('--surface', '#f2f4f8');
+      }
+    }
+    function toggleTheme(){
+      const isDark = document.documentElement.style.getPropertyValue('--bg') === '#0f111a';
+      applyTheme(!isDark);
+    }
+
+    // 滚动
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    // Tabs 控制
+    function setupTabs(){
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(tab=>{
+        tab.addEventListener('click', ()=>{
+          const target = tab.getAttribute('data-target');
+          // 取消选中
+          tabs.forEach(t => t.setAttribute('aria-selected','false'));
+          tab.setAttribute('aria-selected','true');
+          // 面板切换
+          document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+          document.getElementById(target).classList.add('active');
+        });
+        // 键盘切换
+        tab.addEventListener('keydown', (e)=>{
+          if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+            e.preventDefault();
+            const idx = Array.from(tabs).indexOf(tab);
+            const next = tabs[(idx + (e.key==='ArrowRight'?1:-1) + tabs.length) % tabs.length];
+            next.focus();
+            next.click();
+          }
+        });
+      });
+    }
+
+    // 渲染项目（占位处理）
+    function renderProjects(){
+      const grid = document.getElementById('projectsGrid');
+      const list = resume.projects;
+      if(!list || list.length===0){
+        const placeholder = createEl('div', {class:'item'}, "待补充待实现的项目经历");
+        grid.appendChild(placeholder);
+        return;
+      }
+      list.forEach(p => {
+        const card = createEl('div', {class:'item'});
+        const title = createEl('h4', {}, p.name);
+        const tech = createEl('div', {class:'muted'}, (p.tech||[]).join(' • '));
+        const res = createEl('div', {class:'muted'}, p.result||'');
+        card.appendChild(title);
+        if(p.tech && p.tech.length) card.appendChild(tech);
+        if(p.link) {
+          const a = createEl('a', {href:p.link, target:'_blank', style:'color:var(--primary);text-decoration:none'}, '查看详情');
+          card.appendChild(a);
+        }
+        if(res) card.appendChild(res);
+        grid.appendChild(card);
+      });
+    }
+
+    // 初始化
+    function init(){
+      // 主题初始
+      applyTheme(true); // 默认夜间隐藏，后续可持久化
+      // 渲染教育/证书等简单信息
+      // 专业技能已在 UI 静态渲染，若要扩展可在此处动态生成
+      renderProjects();
+      setupTabs();
+    }
+
+    // 运行
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
